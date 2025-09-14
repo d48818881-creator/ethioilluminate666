@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Illuminate Members Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        #background-symbol {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40vw;
+            color: rgba(139, 0, 0, 0.15);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 1px solid #8b0000;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #8b0000;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .support-info {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+        
+        .support-info a {
+            color: #8b0000;
+            text-decoration: none;
+        }
+        
+        .form-container {
+            background-color: rgba(20, 20, 20, 0.8);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.3);
+        }
+        
+        .language-toggle {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .language-toggle button {
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-left: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #8b0000;
+        }
+        
+        .submit-btn {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-size: 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a00;
+        }
+        
+        .thank-you-message {
+            text-align: center;
+            padding: 50px 20px;
+            display: none;
+        }
+        
+        .thank-you-message h2 {
+            font-size: 3rem;
+            color: #8b0000;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .thank-you-message p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="background-symbol">
+        <div style="position: relative; display: inline-block;">
+            <div style="font-size: 0.5em; transform: rotate(180deg);">★</div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.3em; color: rgba(255,255,255,0.7);">666</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Ethioilluminate Form</h1>
+            <div class="support-info">
+                Support: <a href="tel:251946660837">+251 94 666 0837</a>
+            </div>
+        </header>
+        
+        <div class="form-container">
+            <div class="language-toggle">
+                <button onclick="showLanguage('english')">English</button>
+                <button onclick="showLanguage('amharic')">Amharic</button>
+            </div>
+            
+            <form id="illuminate-form">
+                <!-- English Form -->
+                <div id="english-form" class="form-section active">
+                    <div class="form-group">
+                        <label for="id-image">Upload ID Image</label>
+                        <input type="file" id="id-image" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex" required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="work">Work/Occupation</label>
+                        <input type="text" id="work" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bank-account">Bank Account Number</label>
+                        <input type="text" id="bank-account" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                
+                <!-- Amharic Form -->
+                <div id="amharic-form" class="form-section">
+                    <div class="form-group">
+                        <label for="id-image-am">የመታወቂያ ምስል ስቀል</label>
+                        <input type="file" id="id-image-am" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullname-am">ሙሉ ስም</label>
+                        <input type="text" id="fullname-am" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sex-am">ጾታ</label>
+                        <select id="sex-am" required>
+                            <option value="">ምረጥ</option>
+                            <option value="male">ወንድ</option>
+                            <option value="female">ሴት</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age-am">እድሜ</label>
+                        <input type="number" id="age-am" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address-am">አድራሻ</label>
+                        <input type="text" id="address-am" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob-am">የልደት ቀን</label>
+                        <input type="date" id="dob-am" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="work-am">ስራ</label>
+                        <input type="text" id="work-am" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bank-account-am">የባንክ አካውንት ቁጥር</label>
+                        <input type="text" id="bank-account-am" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone-am">ስልክ ቁጥር</label>
+                        <input type="tel" id="phone-am" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+        
+        <div id="thank-you-message" class="thank-you-message">
+            <h2>THANK YOU</h2>
+            <p>Your form has been submitted successfully.</p>
+            <p>We will contact you soon.</p>
+        </div>
+    </div>
+
+    <script>
+        function showLanguage(lang) {
+            document.getElementById('english-form').classList.remove('active');
+            document.getElementById('amharic-form').classList.remove('active');
+            
+            if (lang === 'english') {
+                document.getElementById('english-form').classList.add('active');
+            } else {
+                document.getElementById('amharic-form').classList.add('active');
+            }
+        }
+        
+        document.getElementById('illuminate-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide form and show thank you message
+            document.querySelector('.form-container').style.display = 'none';
+            document.getElementById('thank-you-message').style.display = 'block';
+            
+            // Reset form after 3 seconds
+            setTimeout(function() {
+                document.getElementById('illuminate-form').reset();
+                document.getElementById('thank-you-message').style.display = 'none';
+                document.querySelector('.form-container').style.display = 'block';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
